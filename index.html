@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABI STORE — Digital & Social Media Services</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter untuk tipografi modern dan elegan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(37, 99, 235, 0.08)',
+                        'card': '0 10px 30px -5px rgba(15, 23, 42, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- =========================================================
+         BAGIAN CSS KUSTOM (Animasi, Scrollbar, & Efek Glass)
+         ========================================================= -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Kustomisasi Scrollbar yang elegan */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #93c5fd;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #1e40af;
+        }
+        /* Efek Glassmorphism pada Navbar */
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Animasi Modal Masuk */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-brand-600 selection:text-white">
+
+    <!-- =========================================================
+         NAVBAR / HEADER (Logo, Status Buka/Tutup Live, Dark Mode)
+         ========================================================= -->
+    <header class="sticky top-0 z-40 glass-header bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Identitas Toko -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative">
+                    <img src="https://docku.web.id/cb02ff535309.jpg" 
+                         alt="Logo ABI STORE" 
+                         onerror="this.src='https://placehold.co/100x100/2563eb/ffffff?text=ABI'"
+                         class="w-10 h-10 rounded-xl object-cover ring-2 ring-brand-500/30 group-hover:ring-brand-500 transition">
+                    <span id="avatar-dot" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900"></span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">ABI STORE</span>
+                        <i class="fa-solid fa-circle-check text-brand-500 text-xs" title="Verified Store"></i>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Layanan Digital & Sosial Media Terpercaya</p>
+                </div>
+            </a>
+
+            <!-- Status Operasional Live & Kontrol Tema -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Badge Status Buka/Tutup Real-Time -->
+                <div id="store-status-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60">
+                    <span id="status-ping" class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span id="status-text">BUKA • 08:00 - 24:00</span>
+                </div>
+
+                <!-- Tombol Toggle Dark/Light Mode -->
+                <button id="theme-toggle" type="button" aria-label="Ubah Tema"
+                        class="w-9 h-9 rounded-xl flex items-center justify-center bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-600 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 transition border border-slate-200/70 dark:border-slate-700">
+                    <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         HERO SECTION (Proporsional/Sedang, Elegan Biru)
+         ========================================================= -->
+    <section class="relative overflow-hidden pt-8 pb-6 sm:pt-12 sm:pb-10">
+        <!-- Dekorasi Latar Belakang Halus -->
+        <div class="absolute inset-0 -z-10 pointer-events-none overflow-hidden">
+            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-500/10 dark:bg-brand-500/15 blur-3xl rounded-full"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="bg-gradient-to-br from-brand-600 via-brand-700 to-blue-800 rounded-2xl p-6 sm:p-8 text-white shadow-soft relative overflow-hidden">
+                <!-- Pola Lingkaran Halus -->
+                <div class="absolute right-0 top-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+                <div class="absolute left-1/2 bottom-0 w-48 h-48 bg-brand-400/10 rounded-full translate-y-1/2 pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="max-w-xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-medium mb-3">
+                            <i class="fa-regular fa-clock"></i>
+                            <span>Buka Setiap Hari: <strong>08.00 – 24.00 WIB</strong></span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug mb-2">
+                            Solusi Kebutuhan Digital Cepat & Terpercaya di <span class="text-brand-200">ABI STORE</span>
+                        </h1>
+                        <p class="text-sm text-brand-100 leading-relaxed mb-5">
+                            Tersedia Jasa Order Jasteb, Paket Reseller Jasteb Full Benefit, Paid Promote Grup, hingga Jasa Bug WhatsApp dengan proses transparan dan pembayaran QRIS instan.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <a href="#katalog" class="px-4 py-2.5 rounded-xl bg-white text-brand-700 hover:bg-brand-50 font-semibold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <span>Pilih Layanan</span>
+                            </a>
+                            <a href="https://whatsapp.com/channel/0029VbDqw7tADTOEE2wbAK1i" target="_blank" rel="noopener noreferrer"
+                               class="px-4 py-2.5 rounded-xl bg-brand-800/70 hover:bg-brand-800 text-white border border-white/20 font-medium text-xs sm:text-sm transition inline-flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-emerald-300 text-base"></i>
+                                <span>Saluran ABI STORE</span>
+                            </a>
+                            <a href="https://wa.me/6289603532926" target="_blank" rel="noopener noreferrer"
+                               class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-headset"></i>
+                                <span>Chat Admin</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Mini Info Card Jam & Live Clock -->
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-4 sm:w-64 shrink-0">
+                        <div class="flex items-center justify-between text-xs text-brand-100 mb-1">
+                            <span>Waktu Saat Ini</span>
+                            <span id="live-status-pill" class="px-2 py-0.5 rounded bg-emerald-500/30 text-emerald-200 font-semibold text-[10px]">ONLINE</span>
+                        </div>
+                        <div id="live-clock" class="text-2xl font-display font-bold tracking-wider mb-2">--:--:--</div>
+                        <div class="text-[11px] text-brand-100/90 space-y-1 border-t border-white/10 pt-2">
+                            <div class="flex justify-between">
+                                <span>Jam Buka:</span>
+                                <span class="font-semibold text-white">08.00 WIB</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Jam Tutup:</span>
+                                <span class="font-semibold text-white">24.00 (12 Malam)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         MAIN CONTENT (Navigasi Tab Katalog & Riwayat Pembeli)
+         ========================================================= -->
+    <main id="katalog" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16 flex-1 w-full">
+        
+        <!-- Filter Kategori Layanan (Ukuran Sedang & Rapi) -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Katalog Layanan ABI STORE</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Pilih kategori layanan di bawah ini untuk melihat daftar harga & paket.</p>
+            </div>
+
+            <!-- Tab Filter Kategori -->
+            <div class="flex flex-wrap gap-1.5 bg-white dark:bg-slate-900 p-1.5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-brand-600 text-white">
+                    Semua
+                </button>
+                <button onclick="filterCategory('jasteb')" data-cat="jasteb" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    Order Jasteb
+                </button>
+                <button onclick="filterCategory('reseller')" data-cat="reseller" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    Reseller
+                </button>
+                <button onclick="filterCategory('ppgrup')" data-cat="ppgrup" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    PP Grup
+                </button>
+                <button onclick="filterCategory('bugwa')" data-cat="bugwa" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    Bug WA
+                </button>
+            </div>
+        </div>
+
+        <!-- GRID KATALOG PRODUK (Skala Sedang / Medium Cards) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+
+            <!-- 1. KARTU JASA ORDER JASTEB -->
+            <div class="service-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-card flex flex-col justify-between transition hover:border-brand-400 dark:hover:border-brand-600" data-category="jasteb">
+                <div>
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base text-slate-900 dark:text-white">JASA ORDER JASTEB</h3>
+                                <span class="text-[11px] font-medium text-brand-600 dark:text-brand-400">Proses Otomatis & Cepat</span>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300 text-[11px] font-semibold">
+                            6 Paket
+                        </span>
+                    </div>
+
+                    <!-- Catatan Penting Jasteb -->
+                    <div class="mb-4 p-3 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 text-amber-800 dark:text-amber-300 text-xs leading-relaxed">
+                        <p class="font-semibold flex items-center gap-1.5 mb-0.5">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+                            <span>Perhatian Penting:</span>
+                        </p>
+                        <p>JASTEB ITU ADALAH JASA TEBAR DAN KINERJANYA ADALAH <strong>HOKI-HOKIAN</strong>. Wajib mencantumkan <strong>Email</strong> saat order agar langsung diproses Admin.</p>
+                    </div>
+
+                    <!-- Daftar Paket Harga -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4" id="list-jasteb">
+                        <!-- Diisi otomatis via JS -->
+                    </div>
+                </div>
+
+                <button onclick="openCheckoutModal('jasteb', 0)" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    <span>Pesan Jasa Order Jasteb</span>
+                </button>
+            </div>
+
+            <!-- 2. KARTU RESELLER JASTEB -->
+            <div class="service-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-card flex flex-col justify-between transition hover:border-brand-400 dark:hover:border-brand-600" data-category="reseller">
+                <div>
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-crown"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base text-slate-900 dark:text-white">RESELLER JASTEB</h3>
+                                <span class="text-[11px] font-medium text-blue-600 dark:text-blue-400">Join Mitra & Dapatkan Panel</span>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
+                            Best Seller
+                        </span>
+                    </div>
+
+                    <!-- Benefit Reseller -->
+                    <div class="mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Benefit Reseller Jasteb:</p>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-600 dark:text-slate-300">
+                            <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500 text-[10px]"></i> Bisa Open Jasa Order Jasteb</li>
+                            <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500 text-[10px]"></i> Mendapatkan Panel Jasteb</li>
+                            <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500 text-[10px]"></i> Bukain Sendiri Juga Bisa</li>
+                            <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500 text-[10px]"></i> Pasti Balmod Jika Konsisten</li>
+                            <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500 text-[10px]"></i> Bisa Jual SE Gmail</li>
+                            <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500 text-[10px]"></i> Bisa Jual Unchek</li>
+                        </ul>
+                    </div>
+
+                    <!-- Daftar Paket Reseller -->
+                    <div class="grid grid-cols-2 gap-2.5 mb-4" id="list-reseller">
+                        <!-- Diisi otomatis via JS -->
+                    </div>
+                </div>
+
+                <button onclick="openCheckoutModal('reseller', 0)" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Daftar Reseller Jasteb</span>
+                </button>
+            </div>
+
+            <!-- 3. KARTU PAID PROMOTE GRUP (JASA PP GRUP) -->
+            <div class="service-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-card flex flex-col justify-between transition hover:border-brand-400 dark:hover:border-brand-600" data-category="ppgrup">
+                <div>
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-users-line"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base text-slate-900 dark:text-white">JASA PP GRUP</h3>
+                                <span class="text-[11px] font-medium text-sky-600 dark:text-sky-400">Paid Promote Tambah Member Grup</span>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 text-[11px] font-semibold">
+                            4 Paket
+                        </span>
+                    </div>
+
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 leading-relaxed">
+                        Tingkatkan jumlah member grup WhatsApp Anda dengan cepat dan aman. Siapkan <strong>Link Grup (GB)</strong> dan <strong>Nomor WhatsApp</strong> Anda saat melakukan pemesanan.
+                    </p>
+
+                    <!-- Daftar Paket PP Grup -->
+                    <div class="grid grid-cols-2 gap-2 mb-4" id="list-ppgrup">
+                        <!-- Diisi otomatis via JS -->
+                    </div>
+                </div>
+
+                <button onclick="openCheckoutModal('ppgrup', 0)" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>Order Jasa PP Grup</span>
+                </button>
+            </div>
+
+            <!-- 4. KARTU JASA BUG WA (BUG NOMOR & BUG GRUP) -->
+            <div class="service-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-card flex flex-col justify-between transition hover:border-brand-400 dark:hover:border-brand-600" data-category="bugwa">
+                <div>
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-shield-virus"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base text-slate-900 dark:text-white">JASA BUG WHATSAPP</h3>
+                                <span class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400">Bug Nomor & Bug Grup WA</span>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 text-[11px] font-semibold">
+                            2 Tipe
+                        </span>
+                    </div>
+
+                    <!-- Sub-tab Pilihan Bug Nomor vs Bug Grup -->
+                    <div class="flex gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 mb-3">
+                        <button type="button" id="btn-sub-bugnomor" onclick="switchBugTab('nomor')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition">
+                            Bug Nomor (1–5)
+                        </button>
+                        <button type="button" id="btn-sub-buggrup" onclick="switchBugTab('grup')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 transition">
+                            Bug Grup (1–5)
+                        </button>
+                    </div>
+
+                    <!-- Daftar Paket Bug -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3" id="list-bugwa">
+                        <!-- Diisi otomatis via JS -->
+                    </div>
+
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-4">
+                        <i class="fa-solid fa-circle-info text-brand-500 mr-1"></i>
+                        Wajib menyertakan Nomor WA Anda beserta Nomor Target / Link Grup Target.
+                    </p>
+                </div>
+
+                <button onclick="openCurrentBugModal()" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Order Jasa Bug WA</span>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- =========================================================
+             RIWAYAT PEMBELI PUBLIK ("Siapa Saja yang Sudah Membeli")
+             ========================================================= -->
+        <section id="riwayat-pembeli" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-card">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Riwayat Pembeli Terbaru</h2>
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> LIVE
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Daftar transaksi pelanggan yang melakukan pemesanan di ABI STORE.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/70 px-3 py-2 rounded-xl">
+                    <i class="fa-solid fa-shield-halved text-brand-500"></i>
+                    <span>Total Transaksi Tercatat: <strong id="total-tx-count" class="text-slate-800 dark:text-white">0</strong></span>
+                </div>
+            </div>
+
+            <!-- Tabel Responsif Riwayat Pembeli -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200/80 dark:border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                            <th class="py-3 px-3">Pembeli</th>
+                            <th class="py-3 px-3">Layanan & Paket</th>
+                            <th class="py-3 px-3">Nominal</th>
+                            <th class="py-3 px-3">Waktu</th>
+                            <th class="py-3 px-3 text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="buyers-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs sm:text-sm">
+                        <!-- Data pembeli diisi via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         FOOTER ELEGAN
+         ========================================================= -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 py-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <img src="https://docku.web.id/cb02ff535309.jpg" 
+                     alt="ABI STORE" 
+                     onerror="this.src='https://placehold.co/80x80/2563eb/ffffff?text=ABI'"
+                     class="w-9 h-9 rounded-xl object-cover">
+                <div>
+                    <p class="font-display font-bold text-sm text-slate-900 dark:text-white">ABI STORE</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Buka Setiap Hari: 08.00 – 24.00 WIB</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
+                <a href="https://wa.me/6289603532926" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-brand-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition inline-flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-emerald-500"></i>
+                    <span>0896-0353-2926</span>
+                </a>
+                <a href="mailto:abdilahabi4567@gmail.com" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-brand-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition inline-flex items-center gap-1.5">
+                    <i class="fa-regular fa-envelope text-brand-500"></i>
+                    <span>abdilahabi4567@gmail.com</span>
+                </a>
+                <a href="https://whatsapp.com/channel/0029VbDqw7tADTOEE2wbAK1i" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium transition inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>Saluran WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         MODAL CHECKOUT & PEMBAYARAN QRIS
+         ========================================================= -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-modal my-auto">
+            
+            <!-- Header Modal -->
+            <div class="px-5 py-4 bg-gradient-to-r from-brand-600 to-blue-700 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-brand-200"></i>
+                    <div>
+                        <h3 id="modal-service-title" class="font-bold text-sm sm:text-base">Form Pemesanan</h3>
+                        <p class="text-[11px] text-brand-100">Lengkapi data pesanan & scan QRIS untuk membayar</p>
+                    </div>
+                </div>
+                <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Body Modal -->
+            <div class="p-5 max-h-[82vh] overflow-y-auto space-y-4">
+                
+                <!-- Peringatan Jika Toko Sedang Tutup (00:00 - 07:59) -->
+                <div id="modal-closed-warning" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs">
+                    <p class="font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-moon"></i>
+                        <span>Toko Sedang Tutup (Jam Istirahat 00:00 - 07:59)</span>
+                    </p>
+                    <p class="mt-0.5">Anda tetap dapat mengisi order & melakukan pembayaran sekarang, pesanan akan langsung diproses Admin saat toko buka pukul <strong>08:00 WIB</strong>.</p>
+                </div>
+
+                <!-- Pilih Paket Layanan -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Pilih Paket Layanan</label>
+                    <select id="modal-package-select" onchange="updateSelectedPackage()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <!-- Opsi paket diisi otomatis oleh JS -->
+                    </select>
+                </div>
+
+                <!-- Input Nama Pembeli (untuk Riwayat Publik) -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nama / Panggilan Anda <span class="text-rose-500">*</span></label>
+                    <input type="text" id="input-buyer-name" placeholder="Contoh: Rian Saputra" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+
+                <!-- FORM DINAMIS SESUAI LAYANAN -->
+                <div id="dynamic-form-fields" class="space-y-3">
+                    <!-- Field spesifik layanan dirender di sini -->
+                </div>
+
+                <!-- AREA PEMBAYARAN QRIS + FITUR PERBESAR (ZOOM) -->
+                <div class="p-4 rounded-2xl bg-brand-50/70 dark:bg-slate-800/80 border border-brand-200/80 dark:border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-brand-800 dark:text-brand-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-qrcode"></i> Pembayaran QRIS ABI STORE
+                        </span>
+                        <span id="modal-price-badge" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-bold text-xs">
+                            Rp 0
+                        </span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <!-- Thumbnail QRIS yang dapat diklik untuk Zoom -->
+                        <div class="relative group cursor-pointer shrink-0" onclick="openQrisZoom()">
+                            <img id="qris-thumb" 
+                                 src="https://c.termai.cc/i146/x8w.jpg" 
+                                 alt="QRIS ABI STORE" 
+                                 onerror="this.src='https://placehold.co/300x300/2563eb/ffffff?text=QRIS+ABI+STORE'"
+                                 class="w-32 h-32 rounded-xl object-cover border-2 border-white dark:border-slate-700 shadow-md group-hover:scale-[1.03] transition">
+                            <div class="absolute inset-0 bg-slate-900/40 rounded-xl opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-semibold gap-1">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar
+                            </div>
+                        </div>
+
+                        <div class="flex-1 text-center sm:text-left space-y-2">
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Scan kode QRIS di samping menggunakan <strong>DANA, OVO, GoPay, ShopeePay, atau Mobile Banking</strong> sesuai nominal tertera.
+                            </p>
+                            <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                                <button type="button" onclick="openQrisZoom()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-brand-50 text-brand-600 dark:text-brand-400 border border-brand-200 dark:border-slate-700 text-xs font-semibold transition inline-flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-expand"></i>
+                                    <span>Perbesar QRIS</span>
+                                </button>
+                                <a href="https://c.termai.cc/i146/x8w.jpg" download="QRIS-ABI-STORE.jpg" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs font-semibold transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-download"></i>
+                                    <span>Simpan QR</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kotak Pesan Validasi Kustom (Pengganti alert()) -->
+                <div id="form-error-box" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-300 text-xs font-medium">
+                </div>
+
+                <!-- Tombol Aksi Konfirmasi Pembayaran -->
+                <div class="pt-1 space-y-2">
+                    <button type="button" onclick="submitOrderAndConfirm('whatsapp')" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-md">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Sudah Bayar — Konfirmasi via WhatsApp</span>
+                    </button>
+
+                    <!-- Tombol Kirim Email Khusus untuk Order Jasteb & Reseller Jasteb -->
+                    <button type="button" id="btn-confirm-email" onclick="submitOrderAndConfirm('email')" class="hidden w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Sudah Bayar — Kirim Data via Email Admin</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         LIGHTBOX / MODAL ZOOM QRIS FULL-SIZE
+         ========================================================= -->
+    <div id="qris-zoom-modal" onclick="closeQrisZoom()" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
+        <div class="relative max-w-md w-full bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-2xl animate-modal" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h4 class="font-bold text-sm text-slate-900 dark:text-white">QRIS Pembayaran ABI STORE</h4>
+                    <p id="zoom-price-info" class="text-xs font-semibold text-brand-600 dark:text-brand-400">Nominal: Rp 0</p>
+                </div>
+                <button onclick="closeQrisZoom()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-rose-500 hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="bg-slate-100 dark:bg-slate-950 rounded-xl p-2 flex items-center justify-center">
+                <img src="https://c.termai.cc/i146/x8w.jpg" 
+                     alt="QRIS ABI STORE Full Size" 
+                     onerror="this.src='https://placehold.co/500x500/2563eb/ffffff?text=QRIS+ABI+STORE'"
+                     class="w-full max-h-[65vh] object-contain rounded-lg">
+            </div>
+
+            <div class="mt-3 flex items-center justify-between gap-2">
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Screenshot atau scan langsung dari layar</span>
+                <button onclick="closeQrisZoom()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 transition">
+                    Selesai Scan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         TOAST NOTIFIKASI SUKSES TRANSAKSI
+         ========================================================= -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-[70] hidden max-w-sm bg-slate-900 dark:bg-brand-950 text-white px-4 py-3 rounded-2xl shadow-xl border border-brand-500/40 items-center gap-3 animate-modal">
+        <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="text-xs">
+            <p class="font-bold">Pesanan Tercatat di Riwayat!</p>
+            <p class="text-slate-300 mt-0.5">Mengarahkan ke Admin ABI STORE untuk konfirmasi...</p>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         BAGIAN JAVASCRIPT (Data Katalog, Jadwal, Theme, & Transaksi)
+         ========================================================= -->
+    <script>
+        // 1. KONFIGURASI TOKO & KATALOG LAYANAN
+        const STORE_CONFIG = {
+            name: "ABI STORE",
+            adminWa: "6289603532926",
+            adminEmail: "abdilahabi4567@gmail.com",
+            qrisUrl: "https://c.termai.cc/i146/x8w.jpg",
+            openHour: 8,   // 08:00 WIB
+            closeHour: 24  // 24:00 (12 Malam)
+        };
+
+        const CATALOG_DATA = {
+            jasteb: {
+                title: "Jasa Order Jasteb",
+                packages: [
+                    { label: "50 RESS", price: 2000 },
+                    { label: "80 RESS", price: 4000 },
+                    { label: "100 RESS", price: 5000 },
+                    { label: "120 RESS", price: 7000 },
+                    { label: "150 RESS", price: 9000 },
+                    { label: "170 RESS", price: 10000 }
+                ]
+            },
+            reseller: {
+                title: "Reseller Jasteb",
+                packages: [
+                    { label: "Reseller Jasteb Basic", price: 5000 },
+                    { label: "Reseller Jasteb VIP", price: 10000 }
+                ]
+            },
+            ppgrup: {
+                title: "Paid Promote Grup (PP Grup)",
+                packages: [
+                    { label: "15 MEMBER", price: 5000 },
+                    { label: "25 MEMBER", price: 10000 },
+                    { label: "30 MEMBER", price: 15000 },
+                    { label: "35 MEMBER", price: 20000 }
+                ]
+            },
+            bugnomor: {
+                title: "Jasa Bug WA (Bug Nomor)",
+                packages: [
+                    { label: "1 NOMOR TARGET", price: 2000 },
+                    { label: "2 NOMOR TARGET", price: 3000 },
+                    { label: "3 NOMOR TARGET", price: 4000 },
+                    { label: "4 NOMOR TARGET", price: 5000 },
+                    { label: "5 NOMOR TARGET", price: 6000 }
+                ]
+            },
+            buggrup: {
+                title: "Jasa Bug WA (Bug Grup)",
+                packages: [
+                    { label: "1 GRUP TARGET", price: 2000 },
+                    { label: "2 GRUP TARGET", price: 3000 },
+                    { label: "3 GRUP TARGET", price: 4000 },
+                    { label: "4 GRUP TARGET", price: 5000 },
+                    { label: "5 GRUP TARGET", price: 6000 }
+                ]
+            }
+        };
+
+        // State Aktif
+        let currentBugSubType = 'nomor'; // 'nomor' atau 'grup'
+        let activeCategoryKey = 'jasteb';
+        let activePackageIndex = 0;
+
+        // Format Rupiah
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toLocaleString('id-ID');
+        }
+
+        // 2. RENDER KARTU KATALOG KE HALAMAN
+        function renderCatalogCards() {
+            // Render Jasteb
+            const jastebEl = document.getElementById('list-jasteb');
+            jastebEl.innerHTML = CATALOG_DATA.jasteb.packages.map((pkg, idx) => `
+                <button type="button" onclick="openCheckoutModal('jasteb', ${idx})"
+                        class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-slate-800/80 dark:hover:bg-brand-950/60 border border-slate-200/70 dark:border-slate-700 hover:border-brand-400 transition group">
+                    <div class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-400">${pkg.label}</div>
+                    <div class="text-[11px] font-semibold text-brand-600 dark:text-brand-400 mt-0.5">${formatRupiah(pkg.price)}</div>
+                </button>
+            `).join('');
+
+            // Render Reseller
+            const resellerEl = document.getElementById('list-reseller');
+            resellerEl.innerHTML = CATALOG_DATA.reseller.packages.map((pkg, idx) => `
+                <button type="button" onclick="openCheckoutModal('reseller', ${idx})"
+                        class="text-left p-3 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-slate-800/80 dark:hover:bg-brand-950/60 border border-slate-200/70 dark:border-slate-700 hover:border-brand-400 transition group">
+                    <div class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-400">${pkg.label}</div>
+                    <div class="text-xs font-extrabold text-brand-600 dark:text-brand-400 mt-1">${formatRupiah(pkg.price)}</div>
+                </button>
+            `).join('');
+
+            // Render PP Grup
+            const ppgrupEl = document.getElementById('list-ppgrup');
+            ppgrupEl.innerHTML = CATALOG_DATA.ppgrup.packages.map((pkg, idx) => `
+                <button type="button" onclick="openCheckoutModal('ppgrup', ${idx})"
+                        class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-slate-800/80 dark:hover:bg-brand-950/60 border border-slate-200/70 dark:border-slate-700 hover:border-brand-400 transition group">
+                    <div class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-400">${pkg.label}</div>
+                    <div class="text-[11px] font-semibold text-brand-600 dark:text-brand-400 mt-0.5">${formatRupiah(pkg.price)}</div>
+                </button>
+            `).join('');
+
+            // Render Bug WA (Default: Bug Nomor)
+            renderBugPackages();
+        }
+
+        function switchBugTab(type) {
+            currentBugSubType = type;
+            const btnNomor = document.getElementById('btn-sub-bugnomor');
+            const btnGrup = document.getElementById('btn-sub-buggrup');
+
+            if (type === 'nomor') {
+                btnNomor.className = "flex-1 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition";
+                btnGrup.className = "flex-1 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 transition";
+            } else {
+                btnGrup.className = "flex-1 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition";
+                btnNomor.className = "flex-1 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 transition";
+            }
+            renderBugPackages();
+        }
+
+        function renderBugPackages() {
+            const key = currentBugSubType === 'nomor' ? 'bugnomor' : 'buggrup';
+            const bugEl = document.getElementById('list-bugwa');
+            bugEl.innerHTML = CATALOG_DATA[key].packages.map((pkg, idx) => `
+                <button type="button" onclick="openCheckoutModal('${key}', ${idx})"
+                        class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-brand-50 dark:bg-slate-800/80 dark:hover:bg-brand-950/60 border border-slate-200/70 dark:border-slate-700 hover:border-brand-400 transition group">
+                    <div class="text-[11px] font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-400">${pkg.label}</div>
+                    <div class="text-[11px] font-semibold text-brand-600 dark:text-brand-400 mt-0.5">${formatRupiah(pkg.price)}</div>
+                </button>
+            `).join('');
+        }
+
+        function openCurrentBugModal() {
+            const key = currentBugSubType === 'nomor' ? 'bugnomor' : 'buggrup';
+            openCheckoutModal(key, 0);
+        }
+
+        // Filter Tab Kategori
+        function filterCategory(cat) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn active px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-brand-600 text-white";
+                } else {
+                    btn.className = "cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+                }
+            });
+
+            document.querySelectorAll('.service-card').forEach(card => {
+                if (cat === 'all' || card.dataset.category === cat) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 3. JADWAL BUKA & TUTUP OTOMATIS (08:00 - 24:00)
+        function isStoreOpenNow() {
+            const now = new Date();
+            const hour = now.getHours();
+            // Buka jam 08:00 sampai 23:59 (sebelum 24:00 / 00:00)
+            return hour >= STORE_CONFIG.openHour && hour < STORE_CONFIG.closeHour;
+        }
+
+        function updateClockAndStatus() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('id-ID', { hour12: false });
+            document.getElementById('live-clock').textContent = timeStr + ' WIB';
+
+            const isOpen = isStoreOpenNow();
+            const badge = document.getElementById('store-status-badge');
+            const statusText = document.getElementById('status-text');
+            const avatarDot = document.getElementById('avatar-dot');
+            const livePill = document.getElementById('live-status-pill');
+
+            if (isOpen) {
+                badge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60";
+                statusText.textContent = "BUKA • 08:00 - 24:00";
+                avatarDot.className = "absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900";
+                livePill.textContent = "BUKA";
+                livePill.className = "px-2 py-0.5 rounded bg-emerald-500/30 text-emerald-200 font-semibold text-[10px]";
+            } else {
+                badge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60";
+                statusText.textContent = "TUTUP • Buka Jam 08:00";
+                avatarDot.className = "absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-rose-500 ring-2 ring-white dark:ring-slate-900";
+                livePill.textContent = "TUTUP";
+                livePill.className = "px-2 py-0.5 rounded bg-rose-500/30 text-rose-200 font-semibold text-[10px]";
+            }
+        }
+
+        // 4. LIGHT MODE & DARK MODE TOGGLE
+        function initTheme() {
+            const savedTheme = localStorage.getItem('abistore_theme');
+            const htmlEl = document.documentElement;
+            const iconEl = document.getElementById('theme-icon');
+
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlEl.classList.add('dark');
+                iconEl.className = 'fa-solid fa-sun text-amber-400 text-sm';
+            } else {
+                htmlEl.classList.remove('dark');
+                iconEl.className = 'fa-solid fa-moon text-sm';
+            }
+        }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const htmlEl = document.documentElement;
+            const iconEl = document.getElementById('theme-icon');
+            const isDark = htmlEl.classList.toggle('dark');
+
+            if (isDark) {
+                localStorage.setItem('abistore_theme', 'dark');
+                iconEl.className = 'fa-solid fa-sun text-amber-400 text-sm';
+            } else {
+                localStorage.setItem('abistore_theme', 'light');
+                iconEl.className = 'fa-solid fa-moon text-sm';
+            }
+        });
+
+        // 5. MODAL CHECKOUT & FORM DINAMIS
+        function openCheckoutModal(categoryKey, packageIdx) {
+            activeCategoryKey = categoryKey;
+            activePackageIndex = packageIdx;
+
+            const service = CATALOG_DATA[categoryKey];
+            document.getElementById('modal-service-title').textContent = service.title;
+            document.getElementById('form-error-box').classList.add('hidden');
+
+            // Tampilkan peringatan jika toko tutup
+            const closedWarn = document.getElementById('modal-closed-warning');
+            if (!isStoreOpenNow()) {
+                closedWarn.classList.remove('hidden');
+            } else {
+                closedWarn.classList.add('hidden');
+            }
+
+            // Isi dropdown paket
+            const selectEl = document.getElementById('modal-package-select');
+            selectEl.innerHTML = service.packages.map((pkg, idx) => `
+                <option value="${idx}" ${idx === packageIdx ? 'selected' : ''}>
+                    ${pkg.label} — ${formatRupiah(pkg.price)}
+                </option>
+            `).join('');
+
+            // Render field khusus sesuai kategori
+            renderDynamicFormFields(categoryKey);
+            updateSelectedPackage();
+
+            // Tampilkan modal
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateSelectedPackage() {
+            const selectEl = document.getElementById('modal-package-select');
+            activePackageIndex = parseInt(selectEl.value, 10) || 0;
+            const pkg = CATALOG_DATA[activeCategoryKey].packages[activePackageIndex];
+            const formatted = formatRupiah(pkg.price);
+
+            document.getElementById('modal-price-badge').textContent = formatted;
+            document.getElementById('zoom-price-info').textContent = `Nominal Pembayaran: ${formatted} (${pkg.label})`;
+        }
+
+        function renderDynamicFormFields(catKey) {
+            const container = document.getElementById('dynamic-form-fields');
+            const emailBtn = document.getElementById('btn-confirm-email');
+
+            // Tampilkan tombol konfirmasi Email untuk Jasteb & Reseller Jasteb
+            if (catKey === 'jasteb' || catKey === 'reseller') {
+                emailBtn.classList.remove('hidden');
+            } else {
+                emailBtn.classList.add('hidden');
+            }
+
+            if (catKey === 'jasteb') {
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email Anda (Wajib untuk Proses Jasteb) <span class="text-rose-500">*</span></label>
+                        <input type="email" id="field-email" placeholder="contoh@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Catatan Tambahan (Opsional)</label>
+                        <input type="text" id="field-note" placeholder="Catatan untuk admin..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                `;
+            } else if (catKey === 'reseller') {
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email Anda <span class="text-rose-500">*</span></label>
+                        <input type="email" id="field-email" placeholder="contoh@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nomor WhatsApp Aktif <span class="text-rose-500">*</span></label>
+                        <input type="tel" id="field-wa" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                `;
+            } else if (catKey === 'ppgrup') {
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Link Grup WhatsApp (Link GB) <span class="text-rose-500">*</span></label>
+                        <input type="url" id="field-group-link" placeholder="https://chat.whatsapp.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nomor HP / WhatsApp Anda <span class="text-rose-500">*</span></label>
+                        <input type="tel" id="field-wa" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                `;
+            } else if (catKey === 'bugnomor') {
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nomor WhatsApp Anda <span class="text-rose-500">*</span></label>
+                        <input type="tel" id="field-wa" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nomor Target <span class="text-rose-500">*</span></label>
+                        <input type="text" id="field-target-number" placeholder="Contoh: 62812xxxx (pisahkan koma jika lebih dari 1)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                `;
+            } else if (catKey === 'buggrup') {
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nomor WhatsApp Anda <span class="text-rose-500">*</span></label>
+                        <input type="tel" id="field-wa" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Link Grup Target <span class="text-rose-500">*</span></label>
+                        <input type="text" id="field-target-link" placeholder="https://chat.whatsapp.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                `;
+            }
+        }
+
+        // Lightbox Zoom QRIS
+        function openQrisZoom() {
+            const modal = document.getElementById('qris-zoom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQrisZoom() {
+            const modal = document.getElementById('qris-zoom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 6. RIWAYAT PEMBELI PUBLIK & SUBMIT PESANAN
+        const DEFAULT_BUYERS = [
+           
+        ];
+
+        function getBuyersHistory() {
+            try {
+                const stored = localStorage.getItem('abistore_buyers_v1');
+                if (stored) {
+                    return JSON.parse(stored);
+                }
+            } catch (e) {
+                console.error(e);
+            }
+            localStorage.setItem('abistore_buyers_v1', JSON.stringify(DEFAULT_BUYERS));
+            return DEFAULT_BUYERS;
+        }
+
+        function maskBuyerName(rawName) {
+            const clean = rawName.trim();
+            if (clean.length <= 3) return clean[0] + "***";
+            const parts = clean.split(' ');
+            if (parts.length > 1) {
+                return `${parts[0]} ${parts[1][0]}***`;
+            }
+            return clean.substring(0, 4) + "***";
+        }
+
+        function renderBuyersTable() {
+            const buyers = getBuyersHistory();
+            const tbody = document.getElementById('buyers-table-body');
+            document.getElementById('total-tx-count').textContent = (142 + buyers.length).toLocaleString('id-ID');
+
+            tbody.innerHTML = buyers.map(item => `
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                    <td class="py-3 px-3 font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2.5">
+                        <div class="w-7 h-7 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 flex items-center justify-center text-xs font-bold shrink-0">
+                            ${item.name.charAt(0).toUpperCase()}
+                        </div>
+                        <span>${item.name}</span>
+                    </td>
+                    <td class="py-3 px-3 text-slate-600 dark:text-slate-300 font-medium">${item.service}</td>
+                    <td class="py-3 px-3 font-bold text-brand-600 dark:text-brand-400">${formatRupiah(item.price)}</td>
+                    <td class="py-3 px-3 text-slate-400 dark:text-slate-500 text-xs">${item.time}</td>
+                    <td class="py-3 px-3 text-right">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/50">
+                            <i class="fa-solid fa-check text-[9px]"></i> ${item.status}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function showFormError(msg) {
+            const errBox = document.getElementById('form-error-box');
+            errBox.textContent = msg;
+            errBox.classList.remove('hidden');
+        }
+
+        function submitOrderAndConfirm(method) {
+            const buyerName = document.getElementById('input-buyer-name').value.trim();
+            if (!buyerName) {
+                showFormError("Mohon isi Nama / Panggilan Anda terlebih dahulu.");
+                return;
+            }
+
+            const service = CATALOG_DATA[activeCategoryKey];
+            const pkg = service.packages[activePackageIndex];
+            let detailLines = [];
+
+            // Validasi input spesifik per kategori
+            if (activeCategoryKey === 'jasteb') {
+                const email = document.getElementById('field-email').value.trim();
+                const note = document.getElementById('field-note').value.trim();
+                if (!email) return showFormError("Mohon masukkan Email Anda untuk proses Jasteb.");
+                detailLines.push(`Email Pembeli: ${email}`);
+                if (note) detailLines.push(`Catatan: ${note}`);
+            } 
+            else if (activeCategoryKey === 'reseller') {
+                const email = document.getElementById('field-email').value.trim();
+                const wa = document.getElementById('field-wa').value.trim();
+                if (!email || !wa) return showFormError("Mohon lengkapi Email dan Nomor WhatsApp Anda.");
+                detailLines.push(`Email Pembeli: ${email}`);
+                detailLines.push(`No. WhatsApp: ${wa}`);
+            } 
+            else if (activeCategoryKey === 'ppgrup') {
+                const gbLink = document.getElementById('field-group-link').value.trim();
+                const wa = document.getElementById('field-wa').value.trim();
+                if (!gbLink || !wa) return showFormError("Mohon lengkapi Link Grup (GB) dan Nomor WhatsApp Anda.");
+                detailLines.push(`Link Grup (GB): ${gbLink}`);
+                detailLines.push(`No. WhatsApp: ${wa}`);
+            } 
+            else if (activeCategoryKey === 'bugnomor') {
+                const wa = document.getElementById('field-wa').value.trim();
+                const targetNum = document.getElementById('field-target-number').value.trim();
+                if (!wa || !targetNum) return showFormError("Mohon lengkapi Nomor WhatsApp Anda dan Nomor Target.");
+                detailLines.push(`No. WA Pembeli: ${wa}`);
+                detailLines.push(`Nomor Target: ${targetNum}`);
+            } 
+            else if (activeCategoryKey === 'buggrup') {
+                const wa = document.getElementById('field-wa').value.trim();
+                const targetLink = document.getElementById('field-target-link').value.trim();
+                if (!wa || !targetLink) return showFormError("Mohon lengkapi Nomor WhatsApp Anda dan Link Grup Target.");
+                detailLines.push(`No. WA Pembeli: ${wa}`);
+                detailLines.push(`Link Grup Target: ${targetLink}`);
+            }
+
+            document.getElementById('form-error-box').classList.add('hidden');
+
+            // Simpan ke Riwayat Pembeli Publik
+            const buyers = getBuyersHistory();
+            const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+            buyers.unshift({
+                name: maskBuyerName(buyerName),
+                service: `${service.title} (${pkg.label})`,
+                price: pkg.price,
+                time: `Hari ini, ${nowTime}`,
+                status: "Diproses / Lunas"
+            });
+            // Batasi 15 riwayat terbaru agar tetap rapi
+            localStorage.setItem('abistore_buyers_v1', JSON.stringify(buyers.slice(0, 15)));
+            renderBuyersTable();
+
+            // Tampilkan Toast
+            const toast = document.getElementById('toast-notification');
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 4000);
+
+            // Susun Pesan Konfirmasi
+            const messageText = 
+`Halo Admin *ABI STORE*, saya sudah melakukan pembayaran via QRIS. Berikut detail pesanan saya:
+
+• *Nama:* ${buyerName}
+• *Layanan:* ${service.title}
+• *Paket:* ${pkg.label}
+• *Total Bayar:* ${formatRupiah(pkg.price)}
+${detailLines.map(line => `• *${line.split(': ')[0]}:* ${line.split(': ')[1]}`).join('\n')}
+
+Mohon segera diproses ya Min. Terima kasih!`;
+
+            closeCheckoutModal();
+
+            if (method === 'email') {
+                const subject = encodeURIComponent(`ORDER ${service.title.toUpperCase()} - ${buyerName}`);
+                const body = encodeURIComponent(messageText.replace(/\*/g, ''));
+                window.open(`mailto:${STORE_CONFIG.adminEmail}?subject=${subject}&body=${body}`, '_blank');
+            } else {
+                const encodedWa = encodeURIComponent(messageText);
+                window.open(`https://wa.me/${STORE_CONFIG.adminWa}?text=${encodedWa}`, '_blank');
+            }
+        }
+
+        // 7. INISIALISASI SAAT HALAMAN DIMUAT
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderCatalogCards();
+            renderBuyersTable();
+            updateClockAndStatus();
+            setInterval(updateClockAndStatus, 1000);
+        });
+    </script>
+</body>
+</html>
